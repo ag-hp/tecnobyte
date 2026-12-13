@@ -12,8 +12,6 @@
 
 </div>
 
----
-
 ## Estructura del proyecto
 
 ```
@@ -104,3 +102,9 @@ git clone https://github.com/ag-hp/TecnoByte.git
 1. Abrir el proyecto con **Android Studio**.
 2. Esperar a que finalice el *Gradle Sync*.
 3. Ejecutar con **Run ▶** en un emulador o dispositivo físico.
+
+---
+
+<p align="center">
+  <a href="https://github.com/ag-hp/dam.git"><img src="https://img.shields.io/badge/DESARROLLO_DE_APLICACIONES_MULTIPLATAFORMA-000000?style=for-the-badge&logo=github&logoColor=white&labelColor=000000" alt="Ver Repositorio Completo Desarrollo de Aplicaciones Multiplataforma"></a>
+</p>
