@@ -14,8 +14,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -68,6 +75,7 @@ fun RegisterContent() {
                 contentDescription = "Logo TecnoByte",
                 modifier = Modifier.size(120.dp)
             )
+
             Text(
                 text = "TecnoByte",
                 fontSize = 30.sp,
@@ -82,50 +90,73 @@ fun RegisterContent() {
 
             Spacer(modifier = Modifier.height(10.dp))
 
+            // Campo nombre
             TextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Nombre") },
+                label = {
+                    // Icono y texto juntos en una fila
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(imageVector = Icons.Default.Person, contentDescription = "Nombre")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text("Nombre")
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Campo email
             TextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Email") },
+                label = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(imageVector = Icons.Default.Email, contentDescription = "Email")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text("Email")
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Campo contraseña
             TextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Contraseña") },
+                label = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(imageVector = Icons.Default.Lock, contentDescription = "Contraseña")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text("Contraseña")
+                    }
+                },
                 visualTransformation = if (passwordVisible) VisualTransformation.None
                 else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        if (passwordVisible) {
+                            Icon(imageVector = Icons.Default.Visibility, contentDescription = "Ocultar contraseña")
+                        } else {
+                            Icon(imageVector = Icons.Default.VisibilityOff, contentDescription = "Mostrar contraseña")
+                        }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(
-                    checked = passwordVisible,
-                    onCheckedChange = { passwordVisible = it }
-                )
-                Text(text = "Mostrar contraseña")
-            }
-
             Spacer(modifier = Modifier.height(20.dp))
-
 
             Row(modifier = Modifier.fillMaxWidth()) {
 
-                // Boton1 - cancelar
+                // Btn1 - cancelar
                 Button(
                     onClick = {
                         // borra lo escrito
+                        name = ""
                         email = ""
                         password = ""
                         message = ""
@@ -137,18 +168,12 @@ fun RegisterContent() {
 
                 Spacer(modifier = Modifier.width(12.dp))
 
+                // Btn2 - registrarse
                 Button(
                     onClick = {
-                        message = "Rellena todos los campos"
-
-                        if (name != "") {
-                            if (email != "") {
-                                if (password != "") {
-                                    message = "Registro completado, $name!"
-                                }
-                            }
-                        }
+                        message = "Registro completado, $name!"
                     },
+                    enabled = name.isNotBlank() && email.isNotBlank() && password.isNotBlank(),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(text = "REGISTRARSE")

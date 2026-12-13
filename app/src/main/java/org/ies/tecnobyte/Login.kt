@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -35,6 +33,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.ies.tecnobyte.ui.theme.TecnoByteTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 
 class Login : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,37 +87,51 @@ fun LoginContent() {
             TextField(
                 value = email,
                 onValueChange = { email = it },
-                label = { Text("Email") },
+                label = {
+                    // Icono y texto en la misma fila
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(imageVector = Icons.Default.Person, contentDescription = "Email")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text("Email")
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Contraseña con puntos
+            // Campo contraseña
             TextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text("Contraseña") },
+                label = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(imageVector = Icons.Default.Lock, contentDescription = "Contraseña")
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text("Contraseña")
+                    }
+                },
                 visualTransformation = if (passwordVisible) VisualTransformation.None
                 else PasswordVisualTransformation(),
+
+                // Mostrar u ocultar la contraseña
+                trailingIcon = {
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        if (passwordVisible) {
+                            Icon(imageVector = Icons.Default.Visibility, contentDescription = "Ocultar contraseña")
+                        } else {
+                            Icon(imageVector = Icons.Default.VisibilityOff, contentDescription = "Mostrar contraseña")
+                        }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Mostrar contraseña
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(
-                    checked = passwordVisible,
-                    onCheckedChange = { passwordVisible = it }
-                )
-                Text(text = "Mostrar contraseña")
-            }
-
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Botones cancelar y entrar:
             Row(modifier = Modifier.fillMaxWidth()) {
 
-                // Boton1 - cancelar
+                // Btn1 - cancelar
                 Button(
                     onClick = {
                         // borra lo escrito
@@ -127,17 +146,12 @@ fun LoginContent() {
 
                 Spacer(modifier = Modifier.width(12.dp))
 
-                // Boton2 - entrar
+                // Btn2 - entrar
                 Button(
                     onClick = {
-                        message = "Email o contraseña incorrectos"
-
-                        if (email == "admin@tecnobyte.com") {
-                            if (password == "admin123") {
-                                message = "Bienvenido/a a TecnoByte!!"
-                            }
-                        }
+                        message = "Bienvenid@ a TecnoByte!!"
                     },
+                    enabled = email.isNotBlank() && password.isNotBlank(),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(text = "ENTRAR")
