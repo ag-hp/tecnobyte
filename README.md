@@ -1,118 +1,184 @@
-<h1 align="center">TecnoByte</h1>
+<div align="center">
 
-<p align="center">App Android para gestionar una tienda de informática</p>
+<img src="docs/logo.png" alt="Logo TecnoByte" width="140"/>
+
+# TecnoByte
+
+**Aplicación Android para la gestión de una tienda de informática**
+
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Android](https://img.shields.io/badge/Android-SDK%2024%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-Kotlin%20DSL-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+
+![Estado](https://img.shields.io/badge/estado-en%20desarrollo-FFC93C?style=flat-square)
+![Asignatura](https://img.shields.io/badge/PMDM-2%C2%BA%20DAM-000000?style=flat-square)
+![Fase](https://img.shields.io/badge/fase-1%20de%206-EEF2F6?style=flat-square)
+
+</div>
 
 ---
 
-Proyecto de la asignatura **Programación Multimedia y Dispositivos Móviles** (2º DAM).
-Es el proyecto que vamos a ir haciendo **durante todo el curso**: en cada entrega se añaden pantallas nuevas según lo que vemos en clase.
+## Índice
 
-## 💡 La propuesta
+- [Descripción](#descripción)
+- [Tipos de usuario](#tipos-de-usuario)
+- [Pantallas](#pantallas)
+- [Modelo de datos](#modelo-de-datos)
+- [Planificación](#planificación)
+- [Contenido de esta entrega](#contenido-de-esta-entrega)
+- [Tecnologías](#tecnologías)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Ejecución](#ejecución)
 
-TecnoByte es una app para una **tienda de informática de barrio**, de las que venden ordenadores, portátiles, componentes y periféricos y que además **reparan equipos**.
+---
 
-La idea es tener todo en el móvil:
+## Descripción
 
-- Los **clientes** ven el catálogo, hacen pedidos y miran cómo va la reparación de su ordenador sin tener que llamar a la tienda.
-- Los **empleados** controlan el stock, preparan los pedidos y van cambiando el estado de las reparaciones.
-- El **administrador** gestiona los productos y los **usuarios** de la app.
+**TecnoByte** es una aplicación móvil para una tienda de informática dedicada a la venta de ordenadores, portátiles, componentes y periféricos, que además ofrece un **servicio técnico de reparación**.
 
-Como recomendó el profesor, es una app de **gestión con usuarios**: cada persona entra con su cuenta y según su **rol** puede hacer unas cosas u otras. El administrador puede cambiar el rol de los demás, darlos de baja o borrarlos.
+El objetivo es centralizar la gestión de la tienda en una única aplicación:
 
-## 👥 Tipos de usuario
+- Los **clientes** consultan el catálogo, realizan pedidos y siguen el estado de sus reparaciones sin necesidad de contactar con la tienda.
+- Los **empleados** controlan el stock, preparan los pedidos y actualizan el estado de las reparaciones.
+- El **administrador** gestiona los productos y los usuarios de la aplicación.
 
-| Rol | Qué puede hacer |
-|---|---|
-| **Cliente** | Ver el catálogo, añadir productos al carrito, hacer pedidos y ver el estado de sus pedidos y reparaciones. |
-| **Empleado** | Cambiar el stock, preparar y enviar pedidos y registrar reparaciones (equipo, avería y estado). |
-| **Administrador** | Añadir, editar y borrar productos, ver todos los pedidos y gestionar los usuarios (cambiar rol, dar de baja, eliminar). |
+Se trata de una aplicación de **gestión con usuarios**: cada persona accede con su cuenta y, según su **rol**, dispone de unas funciones u otras.
 
-## 📱 Pantallas
+> Proyecto de la asignatura **Programación Multimedia y Dispositivos Móviles** (2º DAM), desarrollado de forma incremental durante todo el curso.
 
-| Pantalla | Qué hace | Quién la ve | Estado |
-|---|---|---|---|
-| Login | Entrar con email y contraseña | Todos | ✅ Hecha |
-| Registro | Crear una cuenta eligiendo el tipo de usuario | Todos | ✅ Hecha |
-| Inicio | Saludo, ofertas y últimos productos | Todos | ⏳ Pendiente |
-| Catálogo | Lista de productos por categoría con foto, precio y stock | Todos | ⏳ Pendiente |
-| Detalle de producto | Características y botón de añadir al carrito | Todos | ⏳ Pendiente |
-| Carrito | Productos elegidos, total y hacer pedido | Cliente | ⏳ Pendiente |
-| Mis pedidos | Pedidos y su estado (pendiente / enviado / entregado) | Cliente | ⏳ Pendiente |
-| Reparaciones | Equipos en la tienda y su estado (recibido / en reparación / listo) | Cliente y empleado | ⏳ Pendiente |
-| Productos y stock | Añadir, editar y borrar productos y cambiar unidades | Empleado y admin | ⏳ Pendiente |
-| Gestión de usuarios | Lista de usuarios para cambiar rol, dar de baja o borrar | Admin | ⏳ Pendiente |
-| Perfil | Ver y cambiar mis datos y cerrar sesión | Todos | ⏳ Pendiente |
+---
 
-## 🗂️ Datos que maneja la app
+## Tipos de usuario
 
-- **Usuario:** nombre, email, contraseña, rol, activo
-- **Producto:** id, nombre, categoría, marca, precio, stock, descripción, foto
-- **Pedido:** id, cliente, fecha, productos, total, estado
-- **Reparación:** id, cliente, equipo, avería, precio, estado
+| Rol | Permisos |
+|:---|:---|
+| **Cliente** | Consultar el catálogo, gestionar el carrito, realizar pedidos y consultar el estado de sus pedidos y reparaciones. |
+| **Empleado** | Modificar el stock, preparar y enviar pedidos y registrar reparaciones (equipo, avería y estado). |
+| **Administrador** | Gestionar productos, consultar todos los pedidos y administrar usuarios (cambiar rol, dar de baja, eliminar). |
 
-## 🛣️ Cómo vamos a seguir trabajando en ella
+---
 
-Sí, la app está pensada para **ir creciendo todo el curso**. Cada fase usa lo que vamos aprendiendo en clase:
+## Pantallas
 
-| Fase | Qué se añade | Lo que usamos |
-|---|---|---|
-| **1. Ahora** ✅ | Logo, Login y Registro | Componentes y estados (`remember`, `mutableStateOf`), `TextField`, `Button`, `Checkbox`, `RadioButton` |
-| **2** | Pantalla de inicio y catálogo con una lista de productos de prueba | Listas con `LazyColumn`, `Card`, imágenes |
-| **3** | Moverse entre pantallas y menú según el rol | Navegación |
-| **4** | Carrito, pedidos y reparaciones | Más estados y formularios, separar la lógica con `ViewModel` |
-| **5** | Guardar usuarios, productos y pedidos de verdad | Base de datos (Room o Firebase) |
-| **6** | Gestión de usuarios para el admin y retoques finales | Todo lo anterior |
+| Pantalla | Descripción | Usuarios | Estado |
+|:---|:---|:---|:---:|
+| Login | Acceso con email y contraseña | Todos | ✅ |
+| Registro | Creación de cuenta con nombre, email y contraseña | Todos | ✅ |
+| Inicio | Saludo, ofertas y novedades | Todos | ⏳ |
+| Catálogo | Productos por categoría con foto, precio y stock | Todos | ⏳ |
+| Detalle de producto | Características y opción de añadir al carrito | Todos | ⏳ |
+| Carrito | Productos seleccionados, total y confirmación del pedido | Cliente | ⏳ |
+| Mis pedidos | Pedidos y su estado (pendiente / enviado / entregado) | Cliente | ⏳ |
+| Reparaciones | Equipos en reparación y su estado (recibido / en reparación / listo) | Cliente, empleado | ⏳ |
+| Productos y stock | Alta, edición y baja de productos y control de unidades | Empleado, administrador | ⏳ |
+| Gestión de usuarios | Cambio de rol, baja y eliminación de usuarios | Administrador | ⏳ |
+| Perfil | Datos personales y cierre de sesión | Todos | ⏳ |
 
-El orden puede cambiar según cómo vayamos avanzando en la asignatura.
+✅ Finalizada · ⏳ Pendiente
 
-## ✅ Lo que hay en esta entrega
+---
 
-- **Logo:** una **T hecha con 8 cuadrados**, que son los **8 bits de un byte**. El último bit está en amarillo y brilla, como si se encendiera. Se usa en las pantallas y como icono de la app.
-- **Login** (`Login.kt`): email y contraseña, un `Checkbox` para ver la contraseña y mensajes si falta algo o los datos están mal. Desde aquí se va al registro.
-- **Registro** (`Registro.kt`): nombre, email, contraseña y repetir contraseña, y el tipo de usuario con `RadioButton`. Comprueba que:
-  - no haya campos vacíos
-  - el email tenga `@`
-  - la contraseña tenga al menos 6 caracteres
-  - las dos contraseñas sean iguales
-- Cada pantalla es una **Activity** distinta, como en los ejercicios de clase.
+## Modelo de datos
 
-> ⚠️ De momento **los usuarios no se guardan**: el registro solo comprueba los datos y enseña un mensaje. Se guardarán cuando veamos bases de datos (fase 5).
+| Entidad | Atributos |
+|:---|:---|
+| **Usuario** | nombre, email, contraseña, rol, activo |
+| **Producto** | id, nombre, categoría, marca, precio, stock, descripción, foto |
+| **Pedido** | id, cliente, fecha, productos, total, estado |
+| **Reparación** | id, cliente, equipo, avería, precio, estado |
 
-### Usuario de prueba
+---
 
-| Email | Contraseña | Rol |
-|---|---|---|
-| `admin@tecnobyte.com` | `admin123` | Administrador |
+## Planificación
 
-## 🛠️ Tecnologías
+| Fase | Funcionalidad | Contenidos | Estado |
+|:---:|:---|:---|:---:|
+| **1** | Logo, Login y Registro | Componentes y estados, `TextField`, `Button`, `Icon`, `IconButton` | ✅ |
+| **2** | Inicio y catálogo con productos de prueba | `LazyColumn`, `Card`, imágenes | ⏳ |
+| **3** | Navegación y menú según el rol | Navegación | ⏳ |
+| **4** | Carrito, pedidos y reparaciones | Formularios, `ViewModel` | ⏳ |
+| **5** | Almacenamiento de usuarios, productos y pedidos | Base de datos (Room o Firebase) | ⏳ |
+| **6** | Gestión de usuarios y ajustes finales | Todo lo anterior | ⏳ |
 
-- **Kotlin**
-- **Jetpack Compose** con Material 3
-- Android Studio y Gradle (Kotlin DSL)
-- SDK 37 (mínimo SDK 24)
+> El orden de las fases puede variar según el avance de la asignatura.
 
-## 📁 Estructura
+---
+
+## Contenido de esta entrega
+
+### Logo
+
+Una **T formada por 8 cuadrados**, que representan los **8 bits de un byte**. El último bit aparece en amarillo, como si estuviera encendido.
+
+### Login · `Login.kt`
+
+- Campos de email y contraseña con icono.
+- Botón para mostrar u ocultar la contraseña.
+- Botón **CANCELAR**, que borra los datos introducidos.
+- Botón **ENTRAR**, activo solo cuando ambos campos están rellenos.
+
+### Registro · `Register.kt`
+
+- Campos de nombre, email y contraseña con icono.
+- Botón para mostrar u ocultar la contraseña.
+- Botón **CANCELAR**, que borra los datos introducidos.
+- Botón **REGISTRARSE**, activo solo cuando todos los campos están rellenos.
+
+Cada pantalla está implementada como una **Activity** independiente.
+
+> [!NOTE]
+> En esta fase los usuarios no se almacenan. El Login acepta cualquier email y contraseña y el Registro muestra un mensaje de confirmación. La validación real se incorporará junto con la base de datos (fase 5).
+
+---
+
+## Tecnologías
+
+| Tecnología | Uso |
+|:---|:---|
+| **Kotlin** | Lenguaje de programación |
+| **Jetpack Compose** | Interfaz de usuario |
+| **Material 3** | Componentes y tema visual |
+| **Material Icons Extended** | Iconos de los formularios |
+| **Gradle (Kotlin DSL)** | Gestión del proyecto y dependencias |
+| **Android Studio** | Entorno de desarrollo |
+
+**Requisitos:** Android 7.0 (SDK 24) o superior · compilado con SDK 37.
+
+---
+
+## Estructura del proyecto
 
 ```
 app/src/main/
 ├── java/org/ies/tecnobyte/
-│   ├── Login.kt          → pantalla de login
-│   ├── Registro.kt       → pantalla de registro
-│   └── ui/theme/         → colores, tema y letra
+│   ├── Login.kt          → pantalla de inicio de sesión
+│   ├── Register.kt       → pantalla de registro
+│   └── ui/theme/         → colores, tema y tipografía
 ├── res/drawable/
-│   └── ic_logo.xml       → el logo
-└── AndroidManifest.xml   → las dos Activities (Login es la que se abre al empezar)
+│   └── tblogo            → logo de la aplicación
+└── AndroidManifest.xml   → declaración de las Activities
 docs/
-├── logo.png / logo.svg
+├── logo.png
 └── Propuesta_TecnoByte.pdf
 ```
 
-## ▶️ Cómo ejecutarla
+---
 
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/ag-hp/TecnoByte.git
-   ```
-2. Abrir la carpeta con **Android Studio**.
-3. Esperar a que termine el *Gradle Sync*.
-4. Darle a **Run ▶️** con un emulador o un móvil conectado.
+## Ejecución
+
+```bash
+git clone https://github.com/ag-hp/TecnoByte.git
+```
+
+1. Abrir el proyecto con **Android Studio**.
+2. Esperar a que finalice el *Gradle Sync*.
+3. Ejecutar con **Run ▶** en un emulador o dispositivo físico.
+
+---
+
+<div align="center">
+
+**TecnoByte** · Programación Multimedia y Dispositivos Móviles · 2º DAM
+
+</div>
