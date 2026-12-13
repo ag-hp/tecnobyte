@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -61,16 +63,22 @@ fun LoginContent() {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Logotipo
             Image(
                 painter = painterResource(id = R.drawable.tblogo),
                 contentDescription = "Logo TecnoByte",
                 modifier = Modifier.size(120.dp)
             )
             Text(text = "TecnoByte", fontSize = 30.sp, fontWeight = FontWeight.Bold)
-            Text(text = "Iniciar sesión")
 
             Spacer(modifier = Modifier.height(30.dp))
 
+            // Texto iniciar sesión
+            Text(text = "Iniciar sesión")
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Campo correo
             TextField(
                 value = email,
                 onValueChange = { email = it },
@@ -80,6 +88,7 @@ fun LoginContent() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Contraseña con puntos
             TextField(
                 value = password,
                 onValueChange = { password = it },
@@ -89,6 +98,7 @@ fun LoginContent() {
                 modifier = Modifier.fillMaxWidth()
             )
 
+            // Mostrar contraseña
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
                     checked = passwordVisible,
@@ -99,19 +109,39 @@ fun LoginContent() {
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            Button(
-                onClick = {
-                    message = "Email o contraseña incorrectos"
+            // Botones cancelar y entrar:
+            Row(modifier = Modifier.fillMaxWidth()) {
 
-                    if (email == "admin@tecnobyte.com") {
-                        if (password == "admin123") {
-                            message = "¡Bienvenido/a a TecnoByte!"
+                // Boton1 - cancelar
+                Button(
+                    onClick = {
+                        // borra lo escrito
+                        email = ""
+                        password = ""
+                        message = ""
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "CANCELAR")
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                // Boton2 - entrar
+                Button(
+                    onClick = {
+                        message = "Email o contraseña incorrectos"
+
+                        if (email == "admin@tecnobyte.com") {
+                            if (password == "admin123") {
+                                message = "Bienvenido/a a TecnoByte!!"
+                            }
                         }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "ENTRAR")
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "ENTRAR")
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))

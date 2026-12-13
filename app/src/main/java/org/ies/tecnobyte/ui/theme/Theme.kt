@@ -22,7 +22,7 @@ private val DarkColorScheme = darkColorScheme(
     surface = Black,
     onSurface = BitWhite,
     onSurfaceVariant = BitWhite,
-    surfaceContainerHighest = Graphite // fondo de los TextField
+    surfaceContainerHighest = Graphite
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -36,14 +36,12 @@ private val LightColorScheme = lightColorScheme(
     surface = LightBackground,
     onSurface = Black,
     onSurfaceVariant = TextGrey,
-    surfaceContainerHighest = BitWhite // fondo de los TextField
+    surfaceContainerHighest = BitWhite
 )
 
 @Composable
 fun TecnoByteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // false para que se usen siempre los colores del logo
-    // (si es true, en Android 12+ coge los colores del fondo de pantalla)
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

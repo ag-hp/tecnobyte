@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Scaffold
@@ -109,21 +110,40 @@ fun RegisterContent() {
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            Button(
-                onClick = {
-                    message = "Rellena todos los campos"
 
-                    if (name != "") {
-                        if (email != "") {
-                            if (password != "") {
-                                message = "¡Registro completado, $name!"
+            Row(modifier = Modifier.fillMaxWidth()) {
+
+                // Boton1 - cancelar
+                Button(
+                    onClick = {
+                        // borra lo escrito
+                        email = ""
+                        password = ""
+                        message = ""
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "CANCELAR")
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Button(
+                    onClick = {
+                        message = "Rellena todos los campos"
+
+                        if (name != "") {
+                            if (email != "") {
+                                if (password != "") {
+                                    message = "Registro completado, $name!"
+                                }
                             }
                         }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "REGISTRARSE")
+                    },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(text = "REGISTRARSE")
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
