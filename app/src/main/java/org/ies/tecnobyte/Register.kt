@@ -68,10 +68,19 @@ fun RegisterContent() {
                 contentDescription = "Logo TecnoByte",
                 modifier = Modifier.size(120.dp)
             )
-            Text(text = "TecnoByte", fontSize = 30.sp, fontWeight = FontWeight.Bold)
-            Text(text = "Crear cuenta")
+            Text(
+                text = "TecnoByte",
+                fontSize = 30.sp,
+                fontWeight = FontWeight.Bold
+            )
 
             Spacer(modifier = Modifier.height(30.dp))
+
+            Text(
+                text = "Crear cuenta"
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             TextField(
                 value = name,
