@@ -14,6 +14,24 @@
 
 ---
 
+## Estructura del proyecto
+
+```
+app/src/main/
+├── java/org/ies/tecnobyte/
+│   ├── Login.kt          → pantalla de inicio de sesión
+│   ├── Register.kt       → pantalla de registro
+│   └── ui/theme/         → colores, tema y tipografía
+├── res/drawable/
+│   └── tblogo            → logo de la aplicación
+└── AndroidManifest.xml   → declaración de las Activities
+docs/
+├── logo.png
+└── Propuesta_TecnoByte.pdf
+```
+
+---
+
 ## Descripción
 
 **TecnoByte** es una aplicación móvil para una tienda de informática dedicada a la venta de ordenadores, portátiles, componentes y periféricos, que además ofrece un **servicio técnico de reparación**.
@@ -33,17 +51,6 @@ El objetivo es centralizar la gestión de la tienda en una única aplicación:
 | **Cliente** | Consultar el catálogo, gestionar el carrito, realizar pedidos y consultar el estado de sus pedidos y reparaciones. |
 | **Empleado** | Modificar el stock, preparar y enviar pedidos y registrar reparaciones (equipo, avería y estado). |
 | **Administrador** | Gestionar productos, consultar todos los pedidos y administrar usuarios (cambiar rol, dar de baja, eliminar). |
-
----
-
-## Modelo de datos
-
-| Entidad | Atributos |
-|:---|:---|
-| **Usuario** | nombre, email, contraseña, rol, activo |
-| **Producto** | id, nombre, categoría, marca, precio, stock, descripción, foto |
-| **Pedido** | id, cliente, fecha, productos, total, estado |
-| **Reparación** | id, cliente, equipo, avería, precio, estado |
 
 ---
 
@@ -86,23 +93,7 @@ Cada pantalla está implementada como una **Activity** independiente.
 
 ---
 
-## Estructura del proyecto
 
-```
-app/src/main/
-├── java/org/ies/tecnobyte/
-│   ├── Login.kt          → pantalla de inicio de sesión
-│   ├── Register.kt       → pantalla de registro
-│   └── ui/theme/         → colores, tema y tipografía
-├── res/drawable/
-│   └── tblogo            → logo de la aplicación
-└── AndroidManifest.xml   → declaración de las Activities
-docs/
-├── logo.png
-└── Propuesta_TecnoByte.pdf
-```
-
----
 
 ## Ejecución
 
