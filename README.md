@@ -13,18 +13,6 @@
 
 ---
 
-## Índice
-
-- [Descripción](#descripción)
-- [Tipos de usuario](#tipos-de-usuario)
-- [Modelo de datos](#modelo-de-datos)
-- [Contenido de esta entrega](#contenido-de-esta-entrega)
-- [Tecnologías](#tecnologías)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Ejecución](#ejecución)
-
----
-
 ## Descripción
 
 **TecnoByte** es una aplicación móvil para una tienda de informática dedicada a la venta de ordenadores, portátiles, componentes y periféricos, que además ofrece un **servicio técnico de reparación**.
